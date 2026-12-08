@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from CommonFunctions import *
+import Screen
 from DB              import *
 from FieldJunction   import *
 
@@ -9,16 +10,19 @@ class Start:
     def start(self):
         ### 名前を入力してセーブを読み込む ###
         while 1:
-            systemDis0("こんにちは。ロードするデータの名前を入力してください。")
-            systemDis("新しくデータを作る場合は'make 'のあとに作るデータの名前を入力してください。")
+            Screen.scene("こんにちは。ロードするデータの名前を入力してください。")
 
-            key = input()
+            key = Screen.ask("[名前]ロード [make 名前]新しいデータを作る")
 
             if key.startswith("make "):
                 # 新規登録する
-                newName = key.replace("make ", "")
-                if   newName.startswith("make "):
+                newName = key[len("make "):]
+                if   newName == "":
+                    systemDis("データ名を入力してください。")
+                elif newName.startswith("make "):
                     systemDis("データ名は'make 'からは始められません。別の名前を入力してください。")
+                elif newName.count(","):
+                    systemDis("データ名に','は使えません。別の名前を入力してください。")
                 elif newName.count("@"):
                     systemDis("データ名に'@'は使えません。別の名前を入力してください。")
                 else:

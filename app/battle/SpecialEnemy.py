@@ -42,7 +42,6 @@ class SpecialEnemy(InputKey):
             if not "Python" in data.troDataList:
                 data.troDataList.append("Python")
 
-            systemDis0("==============================")
             data.attr = ""
         else:
             # 相手が死んでないなら自分は1食らう
@@ -88,7 +87,6 @@ class SpecialEnemy(InputKey):
             if not "Buffalo" in data.troDataList:
                 data.troDataList.append("Buffalo")
 
-            systemDis0("==============================")
             data.attr = ""
         else:
             if   len(data.his) == 1:
@@ -169,18 +167,17 @@ class SpecialEnemy(InputKey):
             systemDis0("自分の傷を手当しました。")
 
             # 賞品として5.0CMの石とお金を入手
-            prizes = random.choice(SpecialEnemy.scorpionsList)
-            data.stonesList.append(prizes[0] + "@5.0CM")
+            prize = random.choice(SpecialEnemy.scorpionsList)
+            data.stonesList.append(prize + "@5.0CM")
             data.gold += 2000
             systemDis0("強盗の死骸の荷から石とお金を見つけた。")
-            systemDis0("持ち物に %s 5.0CM を追加しました。" % prizes[0])
+            systemDis0("持ち物に %s 5.0CM を追加しました。" % prize)
             systemDis0("所持金に 2000 加えました。")
 
             # troDataListに"Robber"追加
             if not "Robber" in data.troDataList:
                 data.troDataList.append("Robber")
 
-            systemDis0("==============================")
             data.attr = ""
         else:
             if data.his[-1] == "weak":
@@ -238,7 +235,6 @@ class SpecialEnemy(InputKey):
             if not "Scorpions" in data.troDataList:
                 data.troDataList.append("Scorpions")
 
-            systemDis0("==============================")
             data.attr = ""
         else:
             # 相手が死んでないなら自分は1食らう
